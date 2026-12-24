@@ -7,7 +7,7 @@
   <meta name="description" content="Carmona OS is on iPhone now, with Android coming soon. Join the waitlist and get one email when it's ready." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
 
   <!-- Meta Pixel, skipped under Global Privacy Control like the homepage -->
   <script>
@@ -32,18 +32,17 @@
       -webkit-font-smoothing: antialiased; min-height: 100dvh;
       display: flex; flex-direction: column; align-items: center;
       padding: max(28px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom));
-      background: radial-gradient(ellipse 80% 45% at 50% 70%, #2a2217 0%, rgba(12,11,8,0) 70%), #0C0B08;
+      background: #0C0B08;
     }
-    .wrap { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .wrap { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: flex-start; }
     .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: inherit; text-decoration: none; }
     .brand .mark { width: 28px; height: 28px; border-radius: 7px; background: #F3EEE3; color: #0C0B08;
       display: grid; place-items: center; font-family: 'Playfair Display', serif; font-weight: 500; font-size: 17px; }
-    h1 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 38px; line-height: 1.08; letter-spacing: -0.01em; margin-top: 40px; }
-    h1 em { display: block; font-style: italic; font-weight: 400; color: #D9BE96; }
+    h1 { font-weight: 700; font-size: 44px; line-height: 1.02; letter-spacing: -0.035em; color: #fff; margin-top: 44px; }
     .sub { margin-top: 14px; font-size: 16px; line-height: 1.45; color: #C9C1B2; max-width: 340px; }
     form, .done { margin-top: 28px; width: 100%; }
-    label { display: block; text-align: left; font-size: 14px; color: #C9C1B2; margin-bottom: 8px; }
-    input[type=email] { width: 100%; padding: 16px; border-radius: 14px; border: 1px solid #6f6552; background: #17130D;
+    label { display: block; font-size: 14px; color: #C9C1B2; margin-bottom: 8px; }
+    input[type=email] { width: 100%; padding: 16px; border-radius: 14px; border: 1px solid #77736a; background: #1b1a17;
       color: #F3EEE3; font: inherit; font-size: 17px; }
     input::placeholder { color: #938979; }
     button { margin-top: 12px; width: 100%; border: 0; cursor: pointer; background: #F3EEE3; color: #0C0B08;
@@ -52,26 +51,26 @@
     :focus-visible { outline: 2px solid #D9BE96; outline-offset: 3px; }
     .trap { position: absolute; left: -9999px; }
     .fine { margin-top: 14px; font-size: 13px; line-height: 1.5; color: #AEA593; }
-    .fine a { color: #D9BE96; }
+    .fine a { color: inherit; }
     .error { margin-top: 12px; font-size: 14px; line-height: 1.45; color: #F0A48F; }
     .error a { color: inherit; }
-    .done { padding: 24px; border: 1px solid #6f6552; border-radius: 14px; background: #17130D; }
-    .done h2 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 24px; }
+    .done { padding: 22px 24px; border-radius: 14px; background: #1b1a17; }
+    .done h2 { font-weight: 700; font-size: 24px; letter-spacing: -0.02em; color: #fff; }
     .done h2:focus { outline: none; }
     .done p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #C9C1B2; }
-    .phone-wrap { margin-top: 32px; width: min(60vw, 250px); aspect-ratio: 1 / 1.1; overflow: hidden;
+    .phone-wrap { align-self: center; margin-top: 36px; width: min(60vw, 250px); aspect-ratio: 1 / 1.1; overflow: hidden;
       -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
               mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); }
     .phone { padding: 8px; border-radius: 38px; background: #1b1915; box-shadow: inset 0 0 0 1.5px #3a352c; }
     .phone img { display: block; width: 100%; height: auto; border-radius: 30px; }
-    .more { margin-top: 20px; font-size: 14px; color: #C9C1B2; }
+    .more { align-self: center; margin-top: 20px; font-size: 14px; color: #C9C1B2; }
     [hidden] { display: none !important; }
   </style>
 </head>
 <body>
   <main class="wrap">
     <a class="brand" href="/"><span class="mark">C</span><span>Carmona OS</span></a>
-    <h1>Android is <em>coming soon.</em></h1>
+    <h1>Android is<br>coming soon.</h1>
     <p class="sub">Join the waitlist and we'll email you when Carmona OS is ready for your phone.</p>
 
     <form id="form">
@@ -88,7 +87,7 @@
       <p>We'll email you when Carmona OS is ready for Android.</p>
     </div>
 
-    <div class="phone-wrap"><div class="phone"><img src="/app-1-home-next-workout.jpg" alt="Carmona OS home screen showing the next workout" width="719" height="1560"></div></div>
+    <div class="phone-wrap"><div class="phone"><img src="/app-3-active-set-photo.jpg" alt="Carmona OS workout screen showing an exercise with its planned weight and reps" width="720" height="1560"></div></div>
     <a id="ios" class="more" href="https://apps.apple.com/us/app/carmona-os/id6759835736?pt=128604529&ct=android-page&mt=8">On iPhone? Download it now</a>
   </main>
 
