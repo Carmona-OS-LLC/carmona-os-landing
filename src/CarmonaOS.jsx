@@ -3,9 +3,9 @@ import { useState, useEffect } from "react";
 // ─── HERO COPY (locked) ─────────────────────────────────────────────────────
 // v1 (results-led) is the default again since Oct 15, 2026: it converted ad
 // visitors to App Store taps at ~35-43% vs ~18-23% for v2. v2 stays at ?v=2.
-// v3 (Dec 2026) keeps v1's headline, buttons and page structure, and carries
-// the ads' progression message through the copy. Baseline to beat: v1's
-// Tap_v1 / View_v1 of ~27-31%. v1 stays at ?v=1.
+// v3 (Dec 2026) keeps v1's buttons and page structure, leads with
+// "Progression you can see." alone, and carries that message through the copy.
+// Baseline to beat: v1's Tap_v1 / View_v1 of ~27-31%. v1 stays at ?v=1.
 const DEFAULT_VARIANT = 3;
 const VARIANTS = {
   1: {
@@ -28,11 +28,10 @@ const VARIANTS = {
     navCta: "Start free",
     note: "Free on the App Store. No account needed to start.",
   },
-  // v1's tested headline paired with the line that won ad test T1. The sub is
-  // the approved T8/T9 ad copy.
+  // Single headline: the line that won ad test T1. The sub is the approved
+  // T8/T9 ad copy.
   3: {
-    headline: "Results you can't miss.",
-    headlineMuted: "Progression you can see.",
+    headline: "Progression you can see.",
     sub: "Every set and every weight is planned for you. Log what you lift, and your next session adjusts: the weight goes up when you earn it.",
     credit: "By Matthew Carmona, NASM-certified trainer, competitive bodybuilder, and 9-5er.",
     cta: "Download Carmona OS",
@@ -241,12 +240,14 @@ export default function CarmonaOS() {
               <div className="fade-up fade-up-1" style={{ fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--c-gold)", marginBottom: "20px", fontWeight: 500 }}>
                 Now on the App Store
               </div>
-              <h1 className="fade-up fade-up-2" style={{ fontFamily: "var(--f-display)", fontSize: "clamp(40px, 8vw, 72px)", fontWeight: 500, lineHeight: 0.95, color: "var(--c-cream)", marginBottom: "8px" }}>
+              <h1 className="fade-up fade-up-2" style={{ fontFamily: "var(--f-display)", fontSize: "clamp(40px, 8vw, 72px)", fontWeight: 500, lineHeight: 0.95, color: "var(--c-cream)", marginBottom: hero.headlineMuted ? "8px" : "28px" }}>
                 {hero.headline}
               </h1>
-              <h1 className="fade-up fade-up-2" style={{ fontFamily: "var(--f-display)", fontSize: "clamp(40px, 8vw, 72px)", fontWeight: 400, fontStyle: hero.upright ? "normal" : "italic", lineHeight: 0.95, color: hero.upright ? "#C9BFAB" : "var(--c-meta)", marginBottom: "28px" }}>
-                {hero.headlineMuted}
-              </h1>
+              {hero.headlineMuted && (
+                <h1 className="fade-up fade-up-2" style={{ fontFamily: "var(--f-display)", fontSize: "clamp(40px, 8vw, 72px)", fontWeight: 400, fontStyle: "italic", lineHeight: 0.95, color: "var(--c-meta)", marginBottom: "28px" }}>
+                  {hero.headlineMuted}
+                </h1>
+              )}
               <p className="fade-up fade-up-3" style={{ fontSize: "16px", lineHeight: 1.6, color: "var(--c-muted)", marginBottom: "32px", maxWidth: "440px" }}>
                 {hero.sub}
               </p>
