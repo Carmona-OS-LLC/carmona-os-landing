@@ -3,7 +3,10 @@ import { useState, useEffect } from "react";
 // ─── HERO COPY (locked) ─────────────────────────────────────────────────────
 // v1 (results-led) is the default again since Oct 15, 2026: it converted ad
 // visitors to App Store taps at ~35-43% vs ~18-23% for v2. v2 stays at ?v=2.
-const DEFAULT_VARIANT = 1;
+// v3 (Dec 2026) keeps v1's headline, buttons and page structure, and carries
+// the ads' progression message through the copy. Baseline to beat: v1's
+// Tap_v1 / View_v1 of ~27-31%. v1 stays at ?v=1.
+const DEFAULT_VARIANT = 3;
 const VARIANTS = {
   1: {
     headline: "Results you can't miss.",
@@ -24,6 +27,20 @@ const VARIANTS = {
     cta: "Start your 6 free workouts",
     navCta: "Start free",
     note: "Free on the App Store. No account needed to start.",
+  },
+  // v1's tested headline paired with the line that won ad test T1. The sub is
+  // the approved T8/T9 ad copy.
+  3: {
+    headline: "Results you can't miss.",
+    headlineMuted: "Progression you can see.",
+    sub: "Every set and every weight is planned for you. Log what you lift, and your next session adjusts: the weight goes up when you earn it.",
+    credit: "By Matthew Carmona, NASM-certified trainer, competitive bodybuilder, and 9-5er.",
+    cta: "Download Carmona OS",
+    navCta: "Download",
+    note: "Your first six workouts are free. No account needed to start.",
+    upright: true,
+    progressTitle: "The weight goes up when you earn it.",
+    promiseIntro: "Your next session is built from your last one. Choose Precision or Essentials, then train the full session or switch to 45 Min when time is tight.",
   },
 };
 
@@ -49,6 +66,7 @@ const FEATURES = {
 const FEATURE_ORDER = {
   1: ["program", "time", "progress", "nutrition"],
   2: ["progress", "time", "program", "nutrition"],
+  3: ["progress", "program", "time", "nutrition"],
 };
 
 // "How it adapts" steps (v2 only).
@@ -218,7 +236,7 @@ export default function CarmonaOS() {
             <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(12,11,8,0.95) 0%, rgba(12,11,8,0.6) 50%, rgba(12,11,8,0.7) 100%)" }} />
           </div>
 
-          <div style={{ position: "relative", zIndex: 10, maxWidth: "1100px", margin: "0 auto", padding: "0 24px", minHeight: "100vh", display: "flex", alignItems: "flex-end", paddingBottom: "80px" }}>
+          <div style={{ position: "relative", zIndex: 10, maxWidth: "1100px", margin: "0 auto", padding: "104px 24px 80px", minHeight: "100vh", display: "flex", alignItems: "flex-end" }}>
             <div style={{ maxWidth: "560px" }} className="md:pb-16">
               <div className="fade-up fade-up-1" style={{ fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--c-gold)", marginBottom: "20px", fontWeight: 500 }}>
                 Now on the App Store
@@ -226,7 +244,7 @@ export default function CarmonaOS() {
               <h1 className="fade-up fade-up-2" style={{ fontFamily: "var(--f-display)", fontSize: "clamp(40px, 8vw, 72px)", fontWeight: 500, lineHeight: 0.95, color: "var(--c-cream)", marginBottom: "8px" }}>
                 {hero.headline}
               </h1>
-              <h1 className="fade-up fade-up-2" style={{ fontFamily: "var(--f-display)", fontSize: "clamp(40px, 8vw, 72px)", fontWeight: 400, fontStyle: "italic", lineHeight: 0.95, color: "var(--c-meta)", marginBottom: "28px" }}>
+              <h1 className="fade-up fade-up-2" style={{ fontFamily: "var(--f-display)", fontSize: "clamp(40px, 8vw, 72px)", fontWeight: 400, fontStyle: hero.upright ? "normal" : "italic", lineHeight: 0.95, color: hero.upright ? "#C9BFAB" : "var(--c-meta)", marginBottom: "28px" }}>
                 {hero.headlineMuted}
               </h1>
               <p className="fade-up fade-up-3" style={{ fontSize: "16px", lineHeight: 1.6, color: "var(--c-muted)", marginBottom: "32px", maxWidth: "440px" }}>
@@ -309,11 +327,11 @@ export default function CarmonaOS() {
                 A real program for lifters.
               </h2>
               <p style={{ fontSize: "15px", lineHeight: 1.6, color: "var(--c-muted)" }}>
-                Built around one question: what should I do next? Choose Precision or Essentials, then train the full session or switch to 45 Min when time is tight.
+                {hero.promiseIntro || "Built around one question: what should I do next? Choose Precision or Essentials, then train the full session or switch to 45 Min when time is tight."}
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: "12px" }}>
-              {FEATURE_ORDER[v].map((key, i) => ({ num: String(i + 1).padStart(2, "0"), ...FEATURES[key] })).map((p, i) => (
+              {FEATURE_ORDER[v].map((key, i) => ({ key, num: String(i + 1).padStart(2, "0"), ...FEATURES[key] })).map((p, i) => (
                 <div
                   key={i}
                   style={{
@@ -324,7 +342,7 @@ export default function CarmonaOS() {
                   }}
                 >
                   <span style={{ fontSize: "9px", letterSpacing: "0.2em", color: "var(--c-gold)", fontWeight: 500 }}>{p.num}</span>
-                  <h3 style={{ fontFamily: "var(--f-display)", fontSize: "17px", fontWeight: 500, color: "var(--c-cream)", marginTop: "8px", marginBottom: "6px", lineHeight: 1.2 }}>{p.title}</h3>
+                  <h3 style={{ fontFamily: "var(--f-display)", fontSize: "17px", fontWeight: 500, color: "var(--c-cream)", marginTop: "8px", marginBottom: "6px", lineHeight: 1.2 }}>{(p.key === "progress" && hero.progressTitle) || p.title}</h3>
                   <p style={{ fontSize: "13px", lineHeight: 1.55, color: "var(--c-muted)" }}>{p.body}</p>
                 </div>
               ))}
@@ -375,7 +393,7 @@ export default function CarmonaOS() {
         {/* ═══ SOCIAL PROOF ═══ */}
         <section style={{ padding: "64px 24px", borderTop: "1px solid var(--c-glass-border)" }}>
           <div style={{ maxWidth: "600px", margin: "0 auto", textAlign: "center" }}>
-            <blockquote style={{ fontFamily: "var(--f-display)", fontSize: "20px", fontStyle: "italic", color: "var(--c-cream)", lineHeight: 1.5, marginBottom: "16px" }}>
+            <blockquote style={{ fontFamily: "var(--f-display)", fontSize: "20px", fontStyle: hero.upright ? "normal" : "italic", color: "var(--c-cream)", lineHeight: 1.5, marginBottom: "16px" }}>
               "It really feels like having a personal trainer. I don't want to research. I just want someone to tell me what to do."
             </blockquote>
             <p style={{ fontSize: "13px", color: "var(--c-muted)" }}>
