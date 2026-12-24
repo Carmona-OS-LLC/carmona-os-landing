@@ -130,6 +130,15 @@ function AppStoreButton({ placement, label = "Download Carmona OS" }) {
   );
 }
 
+function AndroidNote({ className, style }) {
+  return (
+    <p className={className} style={{ fontSize: "12px", color: "var(--c-muted)", marginTop: "8px", ...style }}>
+      On iPhone now. Android coming soon:{" "}
+      <a href="/android?utm_source=website" style={{ color: "var(--c-cream)" }}>join the waitlist</a>
+    </p>
+  );
+}
+
 // ─── MAIN PAGE ──────────────────────────────────────────────────────────────
 export default function CarmonaOS() {
   const [v, setV] = useState(DEFAULT_VARIANT);
@@ -229,6 +238,7 @@ export default function CarmonaOS() {
               <p className="fade-up fade-up-5" style={{ fontSize: "12px", color: "var(--c-gold)", marginTop: "14px" }}>
                 {hero.note}
               </p>
+              <AndroidNote className="fade-up fade-up-5" />
               <p className="fade-up fade-up-6" style={{ fontSize: "12px", lineHeight: 1.55, color: "var(--c-muted)", marginTop: "24px", maxWidth: "440px" }}>
                 {hero.credit}
               </p>
@@ -389,6 +399,7 @@ export default function CarmonaOS() {
             <p style={{ fontSize: "12px", color: "var(--c-muted)", marginTop: "18px" }}>
               Free on the App Store. No account needed to start.
             </p>
+            <AndroidNote />
             <p style={{ fontSize: "11px", lineHeight: 1.6, color: "var(--c-muted)", opacity: 0.75, marginTop: "28px" }}>
               After your six free workouts, continue from Workout 7 with Carmona OS Premium, $14.99 a month or $119.99 a year.
             </p>
