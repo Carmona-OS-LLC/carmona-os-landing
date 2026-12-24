@@ -15,6 +15,10 @@
     {
       "source": "/start",
       "destination": "/start.html"
+    },
+    {
+      "source": "/android",
+      "destination": "/android.html"
     }
   ]
 }
